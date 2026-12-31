@@ -1,0 +1,11 @@
+group,n,median_income
+abovelow,272553,0.48
+averagelow,129829,0.48
+abovemid,211108,0.76
+averagemid,94267,0.76
+abovehigh,142797,0.92
+belowlow,9935,0.48
+belowmid,7194,0.76
+averagehigh,54298,0.92
+,3518,0.68
+belowhigh,4465,0.92
