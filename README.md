@@ -1,23 +1,24 @@
-# Adolescent exposure to inequality and belief in the American dream: replication and audit
+# Income inequality and belief in the American dream
 
-DeMora and Newman, "Adolescent Exposure to Economic Inequality and Belief in the 'American Dream' on Entering Adulthood," *British Journal of Political Science* 56 (2026), e11, [doi:10.1017/S0007123425101270](https://doi.org/10.1017/S0007123425101270), use surveys of 929,964 students entering US colleges between 2005 and 2008. Students from ZIP codes with more income inequality agree slightly less that anyone can succeed through hard work. The gap is larger among students from higher-income families.
+Among 929,964 students entering US colleges in 2005–08, **77.5% agreed** that “Through hard work, everybody can succeed in American society.”
 
-This repository reruns the main results and examines points that the article and its appendix do not cover. Each comes in by pull request with the script that produces it.
+We reproduced the estimates reported by [DeMora and Newman (2026)](https://doi.org/10.1017/S0007123425101270) for both inequality measures in Table S5 and all six income-group estimates in Figure 2. The authors describe the average association as small.
 
-| Path | Contents |
-|---|---|
-| `upstream/W1X0JQ/` | The authors' scripts, unmodified |
-| `refs/` | The article (CC BY 4.0) and [publisher’s supplement link](https://doi.org/10.1017/S0007123425101270) |
-| `R/data.R` | Loads the data and refits the article's binned models |
-| `data/raw/` | The authors' data, not committed |
+## How much does agreement vary across ZIP codes?
 
-**Data.** Download the two files from the [Harvard Dataverse archive](https://doi.org/10.7910/DVN/W1X0JQ) to `data/raw/`. They hold individual survey responses with home ZIP codes, so they stay out of this repository.
+We counted “agree somewhat” and “agree strongly” as agreement. The table shows predicted agreement at the 90th percentile of home ZIP code inequality minus agreement at the 10th percentile. We adjusted for county, college, survey year, family income and other student and ZIP code characteristics.
 
-| File | Bytes | MD5 |
-|---|---:|---|
-| `Data_Pt1.rds` | 110026769 | `82e969d25a98264bccee715c25031b0b` |
-| `Data_Pt2.rds` | 241158110 | `f197347bd115b2cff0e3f4bcb382d628` |
+| Measure of ZIP code inequality | Difference in agreement (percentage points) | 95% confidence interval |
+|---|---:|---:|
+| Gini coefficient | −0.85 | −1.43 to −0.27 |
+| 80:20 income ratio | −0.12 | −0.41 to +0.16 |
 
-`R/data.R` needs the R packages data.table and fixest. Run scripts from the repository root.
+## How does the association vary by family income?
 
-**Already covered by the authors:** the small size of the average relationship, models with ZIP code or county random intercepts for the Gini coefficient, other census years, outliers, missing data, college selectivity, four and five income bins, and the sample not being nationally representative.
+The association was more negative for students from higher-income families. When we allowed ZIP code income, education, unemployment, racial composition and population density to relate differently to each income group’s answers, the difference between income groups narrowed for the Gini coefficient and changed sign for the 80:20 ratio. Both confidence intervals included zero.
+
+The income pattern differed between students who rated their understanding of others above average and those who rated it average. The comparison between above- and below-average raters was inconclusive for both measures.
+
+These comparisons describe associations among college entrants. They cannot establish whether growing up around inequality changed students’ beliefs.
+
+[Results and reproduction instructions](checks/README.md) · [Article (CC BY 4.0)](refs/demora_newman_2026_bjps.pdf) · [Online appendix via Cambridge](https://doi.org/10.1017/S0007123425101270) · [Authors’ code](upstream/W1X0JQ/) · [Data](https://doi.org/10.7910/DVN/W1X0JQ)
